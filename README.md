@@ -1,6 +1,6 @@
-# 🚀 Task Management API
+# 🚀 Task Management Application
 
-Una API REST profesional para gestión de tareas construida con **NestJS**, **TypeORM**, y **PostgreSQL**. Este proyecto demuestra las mejores prácticas en desarrollo backend, contenerización con Docker, y despliegue automatizado con Infrastructure as Code (Terraform).
+Una aplicación completa de gestión de tareas construida con **NestJS**, **TypeORM**, **PostgreSQL**, y **Handlebars**. Este proyecto full-stack demuestra las mejores prácticas en desarrollo backend, frontend, contenerización con Docker, y despliegue automatizado con Infrastructure as Code (Terraform).
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
 [![NestJS](https://img.shields.io/badge/NestJS-10.0-red.svg)](https://nestjs.com/)
@@ -25,15 +25,27 @@ Una API REST profesional para gestión de tareas construida con **NestJS**, **Ty
 
 ## ✨ Características
 
+### Backend
 - **API REST completa** con operaciones CRUD para tareas
 - **Validación de datos** con class-validator
 - **Base de datos PostgreSQL** con TypeORM
+- **Health checks** y monitoreo básico
+- **Documentación API** integrada
+
+### Frontend
+- **Interfaz web moderna** construida con Handlebars
+- **Diseño responsivo** que funciona en móvil y desktop
+- **Dashboard interactivo** con estadísticas en tiempo real
+- **Gestión completa de tareas** (crear, editar, completar, eliminar)
+- **Notificaciones toast** para feedback del usuario
+- **Filtrado de tareas** por estado (pendientes/completadas)
+- **Modales elegantes** para creación y edición
+
+### DevOps & Deployment
 - **Contenerización** con Docker multi-stage
 - **Infrastructure as Code** con Terraform
 - **Despliegue automatizado** en DigitalOcean
 - **Configuración de entorno** flexible
-- **Health checks** y monitoreo básico
-- **Documentación API** integrada
 - **Seguridad** con usuarios no-root en Docker
 - **Logs estructurados** y rotación automática
 
@@ -45,6 +57,13 @@ Una API REST profesional para gestión de tareas construida con **NestJS**, **Ty
 - **[PostgreSQL](https://www.postgresql.org/)** - Base de datos relacional
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset tipado de JavaScript
 - **[class-validator](https://github.com/typestack/class-validator)** - Validación basada en decoradores
+
+### Frontend
+- **[Handlebars](https://handlebarsjs.com/)** - Motor de plantillas para vistas dinámicas
+- **[CSS3](https://www.w3.org/Style/CSS/)** - Estilos modernos con variables CSS y Flexbox/Grid
+- **[JavaScript ES6+](https://developer.mozilla.org/en-US/docs/Web/JavaScript)** - Funcionalidad interactiva del lado del cliente
+- **[Font Awesome](https://fontawesome.com/)** - Iconografía profesional
+- **[Google Fonts (Inter)](https://fonts.google.com/specimen/Inter)** - Tipografía moderna
 
 ### DevOps & Infrastructure
 - **[Docker](https://www.docker.com/)** - Contenerización de aplicaciones
@@ -62,9 +81,15 @@ Una API REST profesional para gestión de tareas construida con **NestJS**, **Ty
 El proyecto sigue una arquitectura modular y escalable:
 
 ```
-📦 Task Management API
-├── 🎯 NestJS Application
-│   ├── Controllers (REST endpoints)
+📦 Task Management Application
+├── 📱 Frontend (Handlebars + CSS + JS)
+│   ├── Views (Dashboard, Tasks, About)
+│   ├── Static Assets (CSS, JavaScript)
+│   ├── Interactive UI (Modals, Toast)
+│   └── Responsive Design
+├── 🎯 NestJS Backend
+│   ├── View Controllers (Frontend routes)
+│   ├── API Controllers (REST endpoints)
 │   ├── Services (Business logic)
 │   ├── Entities (Database models)
 │   └── DTOs (Data validation)
@@ -72,7 +97,7 @@ El proyecto sigue una arquitectura modular y escalable:
 │   ├── Multi-stage Dockerfile
 │   ├── Docker Compose (local dev)
 │   └── Production compose
-└── 🏗️ Terraform Infrastructure
+└── 🏢 Terraform Infrastructure
     ├── DigitalOcean Droplet
     ├── Floating IP
     ├── Firewall rules
@@ -81,9 +106,9 @@ El proyecto sigue una arquitectura modular y escalable:
 
 ### Flujo de Datos
 ```
-Cliente → API Gateway → Controller → Service → Repository → PostgreSQL
-                                        ↓
-                                    TypeORM
+Usuario → Frontend (Handlebars) → View Controller → API Controller → Service → Repository → PostgreSQL
+                     ↕                              ↕                            ↓
+                JavaScript ←────── REST API ←────── NestJS ←──────────── TypeORM
 ```
 
 ## 🚀 Instalación Local
@@ -131,6 +156,13 @@ Cliente → API Gateway → Controller → Service → Repository → PostgreSQL
    ```
 
 6. **Verificar la instalación**
+   
+   Frontend (Interfaz Web):
+   ```
+   http://localhost:3000
+   ```
+   
+   API (Endpoints REST):
    ```bash
    curl http://localhost:3000/api/tasks/stats
    ```
@@ -173,6 +205,42 @@ curl -X PATCH http://localhost:3000/api/tasks/1/complete
 # Obtener estadísticas
 curl http://localhost:3000/api/tasks/stats
 ```
+
+## 📱 Interfaz Web (Frontend)
+
+La aplicación incluye una interfaz web completa construida con Handlebars que permite gestionar tareas de forma intuitiva.
+
+### Características de la Interfaz
+
+- **Dashboard Principal** (`/`) - Vista general con estadísticas y tareas recientes
+- **Gestión de Tareas** (`/tasks`) - Lista completa de tareas con filtros
+- **Tareas Pendientes** (`/tasks/pending`) - Solo tareas por completar
+- **Tareas Completadas** (`/tasks/completed`) - Solo tareas finalizadas
+- **Información** (`/about`) - Detalles del proyecto y tecnologías
+
+### Funcionalidades Interactivas
+
+✔️ **Crear Tareas** - Modal elegante para agregar nuevas tareas
+✔️ **Editar Tareas** - Modificar título y estado de tareas existentes
+✔️ **Cambiar Estado** - Marcar como completado/pendiente con un click
+✔️ **Eliminar Tareas** - Remover tareas con confirmación
+✔️ **Filtros Visuales** - Ver todas, pendientes o completadas
+✔️ **Estadísticas** - Dashboard con métricas en tiempo real
+✔️ **Notificaciones** - Toast messages para feedback del usuario
+✔️ **Responsive** - Funciona perfectamente en móvil y desktop
+
+### Atajos de Teclado
+
+- **Ctrl/Cmd + N** - Crear nueva tarea
+- **Escape** - Cerrar modales
+
+### Tecnologías del Frontend
+
+- **Handlebars** - Motor de plantillas dinámicas
+- **CSS3 Variables** - Sistema de diseño coherente
+- **JavaScript ES6+** - Funcionalidad moderna del lado del cliente
+- **Fetch API** - Comunicación asíncrona con el backend
+- **CSS Grid/Flexbox** - Layout responsivo
 
 ## 🐳 Docker
 
