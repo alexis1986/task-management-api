@@ -10,7 +10,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install all dependencies (including dev dependencies for build)
-RUN npm ci --only=production --silent && npm cache clean --force
+RUN npm ci --silent && npm cache clean --force
 
 # Copy source code
 COPY . .
@@ -38,6 +38,10 @@ RUN npm ci --only=production --silent && npm cache clean --force && \
 
 # Copy built application from builder stage
 COPY --from=builder /app/dist ./dist
+
+# Copy frontend assets
+COPY --from=builder /app/views ./views
+COPY --from=builder /app/public ./public
 
 # Create a non-root user for security
 RUN addgroup -g 1001 -S nodejs && \
