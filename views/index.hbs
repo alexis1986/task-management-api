@@ -1,0 +1,139 @@
+<!-- Welcome Section -->
+<div class="welcome-section">
+    <div class="welcome-content">
+        <h2>Welcome to Task Management Dashboard</h2>
+        <p>Manage your tasks efficiently with our intuitive interface. Create, update, and track your progress.</p>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <h3>Quick Actions</h3>
+    <div class="action-buttons">
+        <button class="btn btn-primary" onclick="openCreateModal()">
+            <i class="fas fa-plus"></i> New Task
+        </button>
+        <a href="/tasks" class="btn btn-secondary">
+            <i class="fas fa-list"></i> View All Tasks
+        </a>
+        <a href="/tasks/pending" class="btn btn-warning">
+            <i class="fas fa-clock"></i> Pending Tasks
+        </a>
+    </div>
+</div>
+
+<!-- Recent Tasks -->
+{{#if hasTasks}}
+<div class="recent-tasks">
+    <h3>Recent Tasks</h3>
+    <div class="task-list">
+        {{#each tasks}}
+        <div class="task-item {{#if isDone}}completed{{/if}}">
+            <div class="task-checkbox">
+                <input type="checkbox" 
+                       id="task-{{id}}" 
+                       {{#if isDone}}checked{{/if}}
+                       onchange="toggleTask({{id}}, this.checked)">
+            </div>
+            <div class="task-content">
+                <label for="task-{{id}}" class="task-title">{{title}}</label>
+                <div class="task-meta">
+                    <span class="task-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        {{formatDate createdAt}}
+                    </span>
+                    <span class="task-status {{#if isDone}}completed{{else}}pending{{/if}}">
+                        {{#if isDone}}Completed{{else}}Pending{{/if}}
+                    </span>
+                </div>
+            </div>
+            <div class="task-actions">
+                <button class="btn-icon btn-edit" onclick="editTask({{id}}, '{{title}}')" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn-icon btn-delete" onclick="deleteTask({{id}})" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    {{#if (gt tasks.length 5)}}
+    <div class="view-more">
+        <a href="/tasks" class="btn btn-outline">
+            <i class="fas fa-arrow-right"></i> View All {{tasks.length}} Tasks
+        </a>
+    </div>
+    {{/if}}
+</div>
+{{else}}
+<div class="empty-state">
+    <div class="empty-icon">
+        <i class="fas fa-clipboard-list"></i>
+    </div>
+    <h3>No Tasks Yet</h3>
+    <p>Get started by creating your first task!</p>
+    <button class="btn btn-primary" onclick="openCreateModal()">
+        <i class="fas fa-plus"></i> Create Your First Task
+    </button>
+</div>
+{{/if}}
+
+<!-- Create Task Modal -->
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Create New Task</h3>
+            <span class="close" onclick="closeCreateModal()">&times;</span>
+        </div>
+        <form id="createTaskForm" class="modal-form">
+            <div class="form-group">
+                <label for="taskTitle">Task Title</label>
+                <input type="text" id="taskTitle" name="title" required maxlength="255" 
+                       placeholder="Enter task title...">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="taskStatus" name="isDone">
+                    Mark as completed
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeCreateModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Task
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Task</h3>
+            <span class="close" onclick="closeEditModal()">&times;</span>
+        </div>
+        <form id="editTaskForm" class="modal-form">
+            <input type="hidden" id="editTaskId">
+            <div class="form-group">
+                <label for="editTaskTitle">Task Title</label>
+                <input type="text" id="editTaskTitle" name="title" required maxlength="255">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="editTaskStatus" name="isDone">
+                    Mark as completed
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,168 @@
+<!-- Task Controls -->
+<div class="task-controls">
+    <div class="filter-buttons">
+        <a href="/tasks" class="btn {{#if showAll}}btn-primary{{else}}btn-outline{{/if}}">
+            <i class="fas fa-list"></i> All Tasks
+        </a>
+        <a href="/tasks/pending" class="btn {{#if showPending}}btn-warning{{else}}btn-outline{{/if}}">
+            <i class="fas fa-clock"></i> Pending
+        </a>
+        <a href="/tasks/completed" class="btn {{#if showCompleted}}btn-success{{else}}btn-outline{{/if}}">
+            <i class="fas fa-check-circle"></i> Completed
+        </a>
+    </div>
+    
+    <button class="btn btn-primary" onclick="openCreateModal()">
+        <i class="fas fa-plus"></i> New Task
+    </button>
+</div>
+
+<!-- Task List -->
+{{#if hasTasks}}
+<div class="tasks-container">
+    <div class="task-grid">
+        {{#each tasks}}
+        <div class="task-card {{#if isDone}}completed{{/if}}">
+            <div class="task-card-header">
+                <div class="task-checkbox">
+                    <input type="checkbox" 
+                           id="task-card-{{id}}" 
+                           {{#if isDone}}checked{{/if}}
+                           onchange="toggleTask({{id}}, this.checked)">
+                </div>
+                <div class="task-status-badge {{#if isDone}}completed{{else}}pending{{/if}}">
+                    {{#if isDone}}
+                        <i class="fas fa-check-circle"></i> Completed
+                    {{else}}
+                        <i class="fas fa-clock"></i> Pending
+                    {{/if}}
+                </div>
+            </div>
+            
+            <div class="task-card-content">
+                <h4 class="task-card-title">{{title}}</h4>
+                <div class="task-card-meta">
+                    <span class="task-date">
+                        <i class="fas fa-calendar-plus"></i>
+                        Created: {{formatDate createdAt}}
+                    </span>
+                    {{#if updatedAt}}
+                    <span class="task-date">
+                        <i class="fas fa-calendar-check"></i>
+                        Updated: {{formatDate updatedAt}}
+                    </span>
+                    {{/if}}
+                </div>
+            </div>
+            
+            <div class="task-card-actions">
+                <button class="btn-icon btn-edit" onclick="editTask({{id}}, '{{title}}', {{isDone}})" title="Edit Task">
+                    <i class="fas fa-edit"></i>
+                </button>
+                {{#unless isDone}}
+                <button class="btn-icon btn-complete" onclick="toggleTask({{id}}, true)" title="Mark as Complete">
+                    <i class="fas fa-check"></i>
+                </button>
+                {{/unless}}
+                <button class="btn-icon btn-delete" onclick="deleteTask({{id}})" title="Delete Task">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <!-- Pagination Info -->
+    <div class="task-summary">
+        <p>Showing {{tasks.length}} task{{#unless (eq tasks.length 1)}}s{{/unless}}</p>
+    </div>
+</div>
+{{else}}
+<div class="empty-state">
+    <div class="empty-icon">
+        <i class="fas fa-clipboard-list"></i>
+    </div>
+    <h3>
+        {{#if showCompleted}}
+            No Completed Tasks
+        {{else if showPending}}
+            No Pending Tasks
+        {{else}}
+            No Tasks Found
+        {{/if}}
+    </h3>
+    <p>
+        {{#if showCompleted}}
+            You haven't completed any tasks yet. Keep working!
+        {{else if showPending}}
+            Great! All your tasks are completed.
+        {{else}}
+            Start by creating your first task.
+        {{/if}}
+    </p>
+    
+    {{#unless showCompleted}}
+    <button class="btn btn-primary" onclick="openCreateModal()">
+        <i class="fas fa-plus"></i> Create Task
+    </button>
+    {{/unless}}
+</div>
+{{/if}}
+
+<!-- Create Task Modal -->
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Create New Task</h3>
+            <span class="close" onclick="closeCreateModal()">&times;</span>
+        </div>
+        <form id="createTaskForm" class="modal-form">
+            <div class="form-group">
+                <label for="taskTitle">Task Title</label>
+                <input type="text" id="taskTitle" name="title" required maxlength="255" 
+                       placeholder="What needs to be done?">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="taskStatus" name="isDone">
+                    Mark as completed
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeCreateModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Task
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Task</h3>
+            <span class="close" onclick="closeEditModal()">&times;</span>
+        </div>
+        <form id="editTaskForm" class="modal-form">
+            <input type="hidden" id="editTaskId">
+            <div class="form-group">
+                <label for="editTaskTitle">Task Title</label>
+                <input type="text" id="editTaskTitle" name="title" required maxlength="255">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="editTaskStatus" name="isDone">
+                    Mark as completed
+                </label>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
