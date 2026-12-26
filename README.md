@@ -1,12 +1,11 @@
 # 🚀 Task Management Application
 
-Una aplicación completa de gestión de tareas construida con **NestJS**, **TypeORM**, **PostgreSQL**, y **Handlebars**. Este proyecto full-stack demuestra las mejores prácticas en desarrollo backend, frontend, contenerización con Docker, y despliegue automatizado con Infrastructure as Code (Terraform).
+Una aplicación completa de gestión de tareas construida con **NestJS**, **TypeORM**, **PostgreSQL**, y **Handlebars**. Este proyecto full-stack demuestra las mejores prácticas en desarrollo backend, frontend, y contenerización con Docker.
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
 [![NestJS](https://img.shields.io/badge/NestJS-10.0-red.svg)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.1-blue.svg)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
-[![Terraform](https://img.shields.io/badge/Terraform-IaC-purple.svg)](https://www.terraform.io/)
 
 ## 📋 Tabla de Contenidos
 
@@ -16,7 +15,6 @@ Una aplicación completa de gestión de tareas construida con **NestJS**, **Type
 - [Instalación Local](#-instalación-local)
 - [API Endpoints](#-api-endpoints)
 - [Docker](#-docker)
-- [Despliegue con Terraform](#-despliegue-con-terraform)
 - [Estrategia de Git](#-estrategia-de-git)
 - [Estructura del Proyecto](#-estructura-del-proyecto)
 - [Variables de Entorno](#-variables-de-entorno)
@@ -43,8 +41,6 @@ Una aplicación completa de gestión de tareas construida con **NestJS**, **Type
 
 ### DevOps & Deployment
 - **Contenerización** con Docker multi-stage
-- **Infrastructure as Code** con Terraform
-- **Despliegue automatizado** en DigitalOcean
 - **Configuración de entorno** flexible
 - **Seguridad** con usuarios no-root en Docker
 - **Logs estructurados** y rotación automática
@@ -68,8 +64,6 @@ Una aplicación completa de gestión de tareas construida con **NestJS**, **Type
 ### DevOps & Infrastructure
 - **[Docker](https://www.docker.com/)** - Contenerización de aplicaciones
 - **[Docker Compose](https://docs.docker.com/compose/)** - Orquestación de contenedores
-- **[Terraform](https://www.terraform.io/)** - Infrastructure as Code
-- **[DigitalOcean](https://www.digitalocean.com/)** - Proveedor de cloud computing
 
 ### Herramientas de Desarrollo
 - **[ESLint](https://eslint.org/)** - Linting de código
@@ -93,15 +87,10 @@ El proyecto sigue una arquitectura modular y escalable:
 │   ├── Services (Business logic)
 │   ├── Entities (Database models)
 │   └── DTOs (Data validation)
-├── 🐳 Docker Containerization
-│   ├── Multi-stage Dockerfile
-│   ├── Docker Compose (local dev)
-│   └── Production compose
-└── 🏢 Terraform Infrastructure
-    ├── DigitalOcean Droplet
-    ├── Floating IP
-    ├── Firewall rules
-    └── Automated deployment
+└── 🐳 Docker Containerization
+    ├── Multi-stage Dockerfile
+    ├── Docker Compose (local dev)
+    └── Production compose
 ```
 
 ### Flujo de Datos
@@ -276,78 +265,6 @@ docker-compose -f docker-compose.prod.yml up -d
 - **Imagen base Alpine** para tamaño reducido
 - **Cache de dependencias** optimizado
 
-## ☁️ Despliegue con Terraform
-
-### Prerrequisitos para Despliegue
-
-1. **Cuenta de DigitalOcean** y token API
-2. **Terraform** instalado (v1.0+)
-3. **Claves SSH** generadas
-4. **Base de datos PostgreSQL** (managed database recomendada)
-
-### Configuración de Terraform
-
-1. **Navegar al directorio de Terraform**
-   ```bash
-   cd terraform
-   ```
-
-2. **Copiar variables de ejemplo**
-   ```bash
-   cp terraform.tfvars.example terraform.tfvars
-   ```
-
-3. **Configurar terraform.tfvars**
-   ```hcl
-   do_token = "dop_v1_tu_token_digitalocean"
-   ssh_key_path = "~/.ssh/id_rsa.pub"
-   ssh_private_key_path = "~/.ssh/id_rsa"
-   region = "nyc3"
-   database_url = "postgresql://user:pass@db.host:5432/task_management"
-   ```
-
-### Comandos de Despliegue
-
-```bash
-# Inicializar Terraform
-terraform init
-
-# Planificar el despliegue
-terraform plan
-
-# Aplicar la infraestructura
-terraform apply
-
-# Ver outputs
-terraform output
-
-# Destruir infraestructura (si es necesario)
-terraform destroy
-```
-
-### Recursos Creados
-
-- **Droplet Ubuntu 22.04** (s-1vcpu-1gb)
-- **Floating IP** (IP estática)
-- **Firewall** con reglas de seguridad
-- **SSH Key** para acceso seguro
-- **Proyecto DigitalOcean** para organización
-
-### Post-Despliegue
-
-Después del despliegue exitoso, obtendrás:
-
-```bash
-# Información de conexión
-terraform output deployment_info
-
-# Conectar por SSH
-ssh ubuntu@<floating_ip>
-
-# Verificar aplicación
-curl http://<floating_ip>/api/tasks/stats
-```
-
 ## 📈 Estrategia de Git
 
 Este proyecto utiliza commits semánticos y estructurados para demostrar las mejores prácticas de desarrollo:
@@ -389,13 +306,6 @@ ci: Add Docker configuration
 - Add docker-compose.yml for development
 - Configure production Docker setup
 - Add health checks and security measures
-
-# 6. Infrastructure as Code
-infra: Add Terraform configuration for DigitalOcean
-- Create Terraform main configuration
-- Add variables and outputs
-- Configure DigitalOcean provider
-- Set up automated deployment pipeline
 ```
 
 ### Importancia de Cada Commit
@@ -405,7 +315,6 @@ infra: Add Terraform configuration for DigitalOcean
 - **feat: Add Task controller** - Evidencia conocimiento de APIs REST
 - **refactor: Configure TypeORM** - Demuestra integración de sistemas
 - **ci: Add Docker configuration** - Muestra habilidades de DevOps
-- **infra: Add Terraform** - Evidencia expertise en Infrastructure as Code
 
 ## 📁 Estructura del Proyecto
 
@@ -432,12 +341,6 @@ task-management-api/
 │       ├── 📄 tasks.module.ts       # Módulo de configuración
 │       └── 📂 dto/                  # Data Transfer Objects
 │           └── 📄 task.dto.ts       # DTOs de validación
-│
-└── 📂 terraform/                    # Infrastructure as Code
-    ├── 📄 main.tf                   # Configuración principal
-    ├── 📄 variables.tf              # Definición de variables
-    ├── 📄 outputs.tf                # Outputs de Terraform
-    └── 📄 terraform.tfvars.example  # Variables de ejemplo
 ```
 
 ## 🔧 Variables de Entorno
@@ -478,7 +381,6 @@ npm run test:e2e           # Tests end-to-end
 - **Validación de entrada** con class-validator
 - **Variables de entorno** para datos sensibles
 - **Usuario no-root** en contenedores Docker
-- **Firewall configurado** en DigitalOcean
 - **SSL/TLS** habilitado para producción
 - **Rate limiting** (configurado para futuras versiones)
 
